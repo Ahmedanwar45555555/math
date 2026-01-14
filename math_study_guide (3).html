@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Mathematics Study Guide - Detailed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #667eea;
+        }
+        .nav-btn {
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        .content {
+            padding: 30px;
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .content.active {
+            display: block;
+        }
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 15px;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .subsection {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .definition {
+            background: #e8f0fe;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+        .explanation {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+        .example {
+            background: #f0f8e8;
+            padding: 15px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+        .formula {
+            background: #fff3e0;
+            padding: 15px;
+            border-left: 4px solid #ff9800;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+        .key-point {
+            background: #fff9e6;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+        }
+        .tip {
+            background: #e8f5e9;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        table th {
+            background: #667eea;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .steps li {
+            counter-increment: step-counter;
+            margin: 12px 0;
+            padding: 12px;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .steps li:before {
+            content: counter(step-counter);
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .warning {
+            background: #ffebee;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border-left: 4px solid #f44336;
+        }
+        svg {
+            width: 100%;
+            height: 300px;
+            margin: 15px 0;
+        }
+        pre {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+        .comparison-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Complete Mathematics Study Guide</h1>
+            <p>🎯 Detailed Explanation for Every Concept - Master Your Exam Tomorrow!</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection(0)">🔢 Polynomials</button>
+            <button class="nav-btn" onclick="showSection(1)">📊 Rational Functions</button>
+            <button class="nav-btn" onclick="showSection(2)">🎯 Counting</button>
+            <button class="nav-btn" onclick="showSection(3)">🔺 Pascal & Binomial</button>
+            <button class="nav-btn" onclick="showSection(4)">🎲 Probability</button>
+        </div>
+
+        <!-- SECTION 1: POLYNOMIALS -->
+        <div id="sec0" class="content active">
+            <div class="section">
+                <h2>🔢 POLYNOMIALS - COMPREHENSIVE GUIDE</h2>
+                
+                <h3>📖 What is a Polynomial? (Complete Definition)</h3>
+                <div class="definition">
+                    A polynomial is an algebraic expression that consists of variables and constants combined using only addition, subtraction, and multiplication operations. The variables have non-negative integer exponents.
+                </div>
+
+                <div class="explanation">
+                    <strong>Why these restrictions?</strong> These requirements make polynomials behave predictably. They create continuous, smooth graphs with no breaks, jumps, or asymptotes. This allows us to study their behavior in a systematic way.
+                    <br><br>
+                    <strong>Key characteristics:</strong>
+                    <br>✓ Addition and subtraction allowed
+                    <br>✓ Multiplication allowed
+                    <br>✓ Division by variables NOT allowed (that would be a rational function)
+                    <br>✓ Fractional exponents NOT allowed
+                    <br>✓ Negative exponents NOT allowed
+                </div>
+
+                <div class="example">
+                    <strong>✓ Valid Polynomials:</strong>
+                    <br>• f(x) = 3x³ - 2x² + 5x - 7 (all integer exponents)
+                    <br>• g(x) = x² + 4 (constant term is allowed)
+                    <br>• h(x) = -5x (linear)
+                    <br>• p(x) = 8 (constant polynomial)
+                    <br><br>
+                    <strong>✗ Not Polynomials:</strong>
+                    <br>• f(x) = 1/x or x⁻¹ (negative exponent - this is rational)
+                    <br>• f(x) = √x or x^(1/2) (fractional exponent)
+                    <br>• f(x) = 2^x (variable in exponent - exponential)
+                    <br>• f(x) = sin(x) (trigonometric)
+                </div>
+
+                <h3>📌 Understanding Degree of a Polynomial</h3>
+                <div class="definition">
+                    The degree is the highest exponent of the variable in any term of the polynomial.
+                </div>
+
+                <div class="explanation">
+                    <strong>Why is degree important?</strong>
+                    <br>• The degree tells us how many roots (solutions) the polynomial can have
+                    <br>• It determines the shape and behavior of the graph
+                    <br>• It tells us the maximum number of turning points
+                    <br>• It determines how the graph behaves at the far left and right (end behavior)
+                    <br><br>
+                    <strong>For a polynomial of degree n:</strong>
+                    <br>• Maximum n roots (zeros)
+                    <br>• Maximum n-1 turning points
+                    <br>• The graph behavior depends on whether n is odd or even
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Degree</th>
+                        <th>Name</th>
+                        <th>General Form</th>
+                        <th>Shape</th>
+                        <th>Real-World Example</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>Constant</td>
+                        <td>f(x) = c</td>
+                        <td>Horizontal line</td>
+                        <td>Fixed price</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Linear</td>
+                        <td>f(x) = mx + b</td>
+                        <td>Straight line</td>
+                        <td>Distance = speed × time</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Quadratic</td>
+                        <td>f(x) = ax² + bx + c</td>
+                        <td>Parabola (U or ∩)</td>
+                        <td>Projectile motion</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Cubic</td>
+                        <td>f(x) = ax³ + bx² + cx + d</td>
+                        <td>S-shaped curve</td>
+                        <td>Volume of a cube</td>
+                    </tr>
+                    <tr>
+                        <td>4+</td>
+                        <td>Higher degree</td>
+                        <td>More complex</td>
+                        <td>Multiple curves</td>
+                        <td>Complex models</td>
+                    </tr>
+                </table>
+
+                <h3>🔍 Understanding Roots (Zeros)</h3>
+                <div class="definition">
+                    A root (or zero) is a value of x where the polynomial equals zero: f(x) = 0. Graphically, these are points where the graph crosses or touches the x-axis.
+                </div>
+
+                <div class="explanation">
+                    <strong>Why are roots important?</strong>
+                    <br>• They tell us where the graph intersects the x-axis
+                    <br>• They're solutions to the polynomial equation
+                    <br>• They help us factor the polynomial
+                    <br>• They help us sketch the graph accurately
+                    <br><br>
+                    <strong>Finding roots:</strong>
+                    <br>1. <span class="highlight">Factoring:</span> Break polynomial into factors, set each to zero
+                    <br>2. <span class="highlight">Quadratic Formula:</span> For degree 2 polynomials
+                    <br>3. <span class="highlight">Synthetic Division:</span> For higher degree polynomials
+                    <br>4. <span class="highlight">Graphing:</span> Visual estimation
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Simple Roots</strong>
+                    <br>f(x) = x² - 4
+                    <br>x² - 4 = 0
+                    <br>(x - 2)(x + 2) = 0
+                    <br>x = 2 or x = -2
+                    <br><span class="highlight">The graph crosses the x-axis at x = 2 and x = -2</span>
+                    <br><br>
+                    <strong>Example 2: More Complex</strong>
+                    <br>f(x) = x³ - 3x² - 4x + 12
+                    <br>Factor: (x - 3)(x - 2)(x + 2) = 0
+                    <br>Roots: x = -2, x = 2, x = 3 (3 roots for degree 3 polynomial)
+                </div>
+
+                <h3>➕ Operations on Polynomials - Detailed</h3>
+                
+                <div class="subsection">
+                    <h4>Adding Polynomials</h4>
+                    <div class="explanation">
+                        To add polynomials, combine terms with the same variables and same exponents (like terms).
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong>
+                        <br>(3x² + 2x - 5) + (x² - 3x + 1)
+                        <br>= 3x² + x² + 2x - 3x - 5 + 1
+                        <br>= 4x² - x - 4
+                        <br><br>
+                        <strong>Process:</strong>
+                        <br>1. Align like terms (x² with x², x with x, constants with constants)
+                        <br>2. Add the coefficients
+                        <br>3. Keep the variable and exponent the same
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>Subtracting Polynomials</h4>
+                    <div class="explanation">
+                        Subtraction works the same as addition, but distribute the negative sign to all terms in the second polynomial first.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong>
+                        <br>(5x² + 3x - 2) - (2x² + x - 4)
+                        <br>= 5x² + 3x - 2 - 2x² - x + 4
+                        <br>= 3x² + 2x + 2
+                        <br><br>
+                        <strong>Important:</strong> Don't forget to distribute the negative sign to ALL terms!
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>Multiplying Polynomials</h4>
+                    <div class="explanation">
+                        Multiply every term in the first polynomial by every term in the second polynomial, then combine like terms.
+                    </div>
+                    <div class="example">
+                        <strong>Example 1: Binomial × Binomial (FOIL)</strong>
+                        <br>(x + 2)(x + 3)
+                        <br>F (First): x · x = x²
+                        <br>O (Outer): x · 3 = 3x
+                        <br>I (Inner): 2 · x = 2x
+                        <br>L (Last): 2 · 3 = 6
+                        <br>Result: x² + 3x + 2x + 6 = x² + 5x + 6
+                        <br><br>
+                        <strong>Example 2: Trinomial × Binomial</strong>
+                        <br>(x² + 2x + 1)(x + 2)
+                        <br>= x² · x + x² · 2 + 2x · x + 2x · 2 + 1 · x + 1 · 2
+                        <br>= x³ + 2x² + 2x² + 4x + x + 2
+                        <br>= x³ + 4x² + 5x + 2
+                    </div>
+                </div>
+
+                <h3>🔷 Graph Characteristics - Deep Dive</h3>
+
+                <div class="subsection">
+                    <h4>Turning Points (Local Extrema)</h4>
+                    <div class="explanation">
+                        A turning point is where the graph changes from increasing to decreasing (local maximum) or from decreasing to increasing (local minimum). These are critical points.
+                        <br><br>
+                        <strong>Maximum number of turning points:</strong> A polynomial of degree n has at most n-1 turning points.
+                        <br><br>
+                        <strong>Why?</strong> The derivative of a degree n polynomial is degree n-1, and the derivative equals zero at turning points. A degree n-1 polynomial can have at most n-1 zeros.
+                    </div>
+                    <div class="example">
+                        • Degree 1 (line): 0 turning points
+                        <br>• Degree 2 (parabola): 1 turning point (vertex)
+                        <br>• Degree 3 (cubic): up to 2 turning points
+                        <br>• Degree 4: up to 3 turning points
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>Symmetry - Even and Odd Functions</h4>
+                    <div class="explanation">
+                        <strong>Even Function: f(-x) = f(x)</strong>
+                        <br>The graph is symmetric about the y-axis. If you fold the paper along the y-axis, both sides match.
+                        <br><br>
+                        <strong>Odd Function: f(-x) = -f(x)</strong>
+                        <br>The graph is symmetric about the origin. If you rotate the graph 180° around the origin, it looks the same.
+                        <br><br>
+                        <strong>Rule:</strong> A polynomial is even if all exponents are even. It's odd if all exponents are odd.
+                    </div>
+                    <div class="example">
+                        <strong>Even Function Example:</strong>
+                        <br>f(x) = x²
+                        <br>f(-2) = (-2)² = 4
+                        <br>f(2) = 2² = 4
+                        <br>f(-x) = (-x)² = x² = f(x) ✓
+                        <br><br>
+                        <strong>Odd Function Example:</strong>
+                        <br>g(x) = x³
+                        <br>g(-2) = (-2)³ = -8
+                        <br>g(2) = 2³ = 8
+                        <br>g(-x) = (-x)³ = -x³ = -g(x) ✓
+                    </div>
+                </div>
+
+                <h3>📊 End Behavior - Critical for Graphing</h3>
+                <div class="explanation">
+                    End behavior describes what happens to the graph as x approaches positive infinity (+∞) or negative infinity (-∞).
+                </div>
+
+                <div class="key-point">
+                    <strong>The leading term determines end behavior!</strong>
+                    <br>The leading term is the term with the highest degree (and its coefficient sign matters most).
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Degree</th>
+                        <th>Leading Coefficient</th>
+                        <th>As x → -∞</th>
+                        <th>As x → +∞</th>
+                    </tr>
+                    <tr>
+                        <td>Odd (1,3,5...)</td>
+                        <td>Positive</td>
+                        <td>-∞ (down)</td>
+                        <td>+∞ (up)</td>
+                    </tr>
+                    <tr>
+                        <td>Odd (1,3,5...)</td>
+                        <td>Negative</td>
+                        <td>+∞ (up)</td>
+                        <td>-∞ (down)</td>
+                    </tr>
+                    <tr>
+                        <td>Even (2,4,6...)</td>
+                        <td>Positive</td>
+                        <td>+∞ (up)</td>
+                        <td>+∞ (up)</td>
+                    </tr>
+                    <tr>
+                        <td>Even (2,4,6...)</td>
+                        <td>Negative</td>
+                        <td>-∞ (down)</td>
+                        <td>-∞ (down)</td>
+                    </tr>
+                </table>
+
+                <div class="example">
+                    <strong>Example 1:</strong> f(x) = 2x³ - x + 5
+                    <br>• Degree 3 (odd), Leading coefficient 2 (positive)
+                    <br>• As x → -∞, f(x) → -∞
+                    <br>• As x → +∞, f(x) → +∞
+                    <br>• Graph goes from bottom-left to top-right
+                    <br><br>
+                    <strong>Example 2:</strong> f(x) = -x⁴ + 3x² - 2
+                    <br>• Degree 4 (even), Leading coefficient -1 (negative)
+                    <br>• As x → -∞, f(x) → -∞
+                    <br>• As x → +∞, f(x) → -∞
+                    <br>• Graph goes down on both sides (like an upside-down parabola)
+                </div>
+
+                <h3>2️⃣ Absolute Value Function</h3>
+                <div class="definition">
+                    The absolute value |x| represents the distance from x to zero on the number line. Distance is always non-negative.
+                </div>
+
+                <div class="explanation">
+                    <strong>Why is absolute value important?</strong>
+                    <br>• It creates V-shaped graphs
+                    <br>• It represents distance, magnitude, error
+                    <br>• It removes negative signs
+                    <br><br>
+                    <strong>Properties:</strong>
+                    <br>• |x| ≥ 0 always
+                    <br>• |x| = x if x ≥ 0
+                    <br>• |x| = -x if x < 0
+                    <br>• |a · b| = |a| · |b|
+                    <br>• |a + b| ≤ |a| + |b| (Triangle Inequality)
+                </div>
+
+                <div class="example">
+                    <strong>Examples:</strong>
+                    <br>|5| = 5 (distance from 5 to 0 is 5)
+                    <br>|-5| = 5 (distance from -5 to 0 is also 5)
+                    <br>|0| = 0
+                    <br><br>
+                    <strong>Graph of f(x) = |x|:</strong>
+                    <br>• V-shaped with vertex at origin (0,0)
+                    <br>• Increases for x > 0
+                    <br>• Decreases for x < 0
+                    <br>• Symmetric about y-axis (even function)
+                </div>
+
+                <h3>3️⃣ Inverse of a Function</h3>
+                <div class="definition">
+                    The inverse function f⁻¹(x) reverses the mapping of f(x). If f maps x to y, then f⁻¹ maps y back to x.
+                </div>
+
+                <div class="explanation">
+                    <strong>When does an inverse exist?</strong>
+                    <br>A function must be ONE-TO-ONE (injective) to have an inverse. This means:
+                    <br>• Each output comes from exactly one input
+                    <br>• The function passes the Horizontal Line Test
+                    <br>• Different inputs produce different outputs
+                    <br><br>
+                    <strong>Why?</strong> If two different inputs produced the same output, then the inverse wouldn't know which original input to return to.
+                    <br><br>
+                    <strong>Key relationship:</strong>
+                    <br>• f(f⁻¹(x)) = x (composing function with its inverse gives x)
+                    <br>• f⁻¹(f(x)) = x
+                    <br>• Domain of f = Range of f⁻¹
+                    <br>• Range of f = Domain of f⁻¹
+                </div>
+
+                <div class="example">
+                    <strong>Complete Example: Find f⁻¹(x) for f(x) = 2x + 3</strong>
+                    <br><br>
+                    <strong>Step 1:</strong> Write y = 2x + 3
+                    <br><strong>Step 2:</strong> Swap x and y: x = 2y + 3
+                    <br><strong>Step 3:</strong> Solve for y:
+                    <br>x - 3 = 2y
+                    <br>y = (x - 3)/2
+                    <br><br>
+                    <strong>So f⁻¹(x) = (x - 3)/2</strong>
+                    <br><br>
+                    <strong>Verification:</strong>
+                    <br>f(f⁻¹(5)) = f((5-3)/2) = f(1) = 2(1) + 3 = 5 ✓
+                    <br>f⁻¹(f(4)) = f⁻¹(2(4)+3) = f⁻¹(11) = (11-3)/2 = 4 ✓
+                </div>
+
+                <h3>📋 Steps to Sketch a Polynomial Graph</h3>
+                <ol class="steps">
+                    <li><strong>Find the degree and leading coefficient</strong> → Determines end behavior</li>
+                    <li><strong>Find the y-intercept</strong> → Evaluate f(0)</li>
+                    <li><strong>Find the x-intercepts (roots)</strong> → Solve f(x) = 0</li>
+                    <li><strong>Determine the sign in each interval</strong> → Between roots, function is positive or negative</li>
+                    <li><strong>Find turning points (approximately)</strong> → Using calculus or inspection</li>
+                    <li><strong>Sketch the curve</strong> → Connect all information smoothly</li>
+                </ol>
+
+                <div class="example">
+                    <strong>Complete Graphing Example: f(x) = x³ - 4x</strong>
+                    <br><br>
+                    <strong>1. Degree = 3 (odd), Leading coeff = 1 (positive)</strong>
+                    <br>End behavior: Lower-left to upper-right
+                    <br><br>
+                    <strong>2. Y-intercept:</strong> f(0) = 0³ - 4(0) = 0
+                    <br><br>
+                    <strong>3. X-intercepts (roots):</strong>
+                    <br>x³ - 4x = 0
+                    <br>x(x² - 4) = 0
+                    <br>x(x - 2)(x + 2) = 0
+                    <br>Roots: x = -2, 0, 2
+                    <br><br>
+                    <strong>4. Sign test:</strong>
+                    <br>• x < -2: negative (check x = -3: -27 + 12 = -15) → below x-axis
+                    <br>• -2 < x < 0: positive (check x = -1: -1 + 4 = 3) → above x-axis
+                    <br>• 0 < x < 2: negative (check x = 1: 1 - 4 = -3) → below x-axis
+                    <br>• x > 2: positive (check x = 3: 27 - 12 = 15) → above x-axis
+                    <br><br>
+                    <strong>5. Turning points:</strong>
+                    <br>Approximately at x ≈ ±1.15 (found using calculus)
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: RATIONAL FUNCTIONS -->
+        <div id="sec1" class="content">
+            <div class="section">
+                <h2>📊 RATIONAL FUNCTIONS - COMPREHENSIVE GUIDE</h2>
+                
+                <h3>✏️ What is a Rational Function?</h3>
+                ³
+                    <br>k=1: C(3,1) × x² × 2¹ = 3 × x² × 2 = 6x²
+                    <br>k=2: C(3,2) × x¹ × 2² = 3 × x × 4 = 12x
+                    <br>k=3: C(3,3) × x⁰ × 2³ = 1 × 1 × 8 = 8
+                    <br><br>
+                    <strong>Final Answer: x³ + 6x² + 12x + 8</strong>
+                    <br><br>
+                    <strong>Verification by direct multiplication:</strong>
+                    <br>(x + 2)(x + 2)(x + 2)
+                    <br>= (x + 2)(x² + 4x + 4)
+                    <br>= x³ + 4x² + 4x + 2x² + 8x + 8
+                    <br>= x³ + 6x² + 12x + 8 ✓
+                </div>
+
+                <div class="tip">
+                    <strong>Pro Tip:</strong> The coefficients from Pascal's Triangle are much easier than doing all the multiplication! Use this theorem whenever you see a binomial raised to a power.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: PROBABILITY -->
+        <div id="sec4" class="content">
+            <div class="section">
+                <h2>🎲 PROBABILITY - COMPREHENSIVE GUIDE</h2>
+
+                <h3>📖 Fundamental Concepts</h3>
+                <div class="definition">
+                    Probability measures the likelihood of an event occurring. It's a number from 0 to 1 that tells us how likely something is to happen.
+                </div>
+
+                <div class="explanation">
+                    <strong>Basic Definition:</strong>
+                    <br>P(Event) = Number of favorable outcomes / Total number of possible outcomes
+                    <br><br>
+                    <strong>Range of Probability:</strong>
+                    <br>• P = 0 → Impossible event (will never happen)
+                    <br>• P = 0.5 → Equally likely to happen or not
+                    <br>• P = 1 → Certain event (will definitely happen)
+                    <br><br>
+                    <strong>Key principle:</strong> All probabilities in the sample space sum to 1
+                    <br>P(all possible outcomes) = 1
+                    <br><br>
+                    <strong>Complement Rule:</strong>
+                    <br>P(not A) = 1 - P(A)
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Coin Flip</strong>
+                    <br>Total outcomes: 2 (heads or tails)
+                    <br>Favorable (heads): 1
+                    <br>P(heads) = 1/2 = 0.5 (50% chance)
+                    <br><br>
+                    <strong>Example 2: Die Roll</strong>
+                    <br>Total outcomes: 6
+                    <br>Favorable (rolling a 3): 1
+                    <br>P(3) = 1/6 ≈ 0.167 (16.7% chance)
+                    <br>P(not 3) = 1 - 1/6 = 5/6 ≈ 0.833
+                </div>
+
+                <h3>1️⃣ INDEPENDENT EVENTS</h3>
+                <div class="definition">
+                    Two events are independent if the occurrence of one does NOT affect the probability of the other.
+                </div>
+
+                <div class="explanation">
+                    <strong>Key insight:</strong>
+                    <br>The outcome of the first event doesn't change the odds for the second event.
+                    <br><br>
+                    <strong>The Multiplication Rule for Independent Events:</strong>
+                    <br>P(A AND B) = P(A) × P(B)
+                    <br><br>
+                    <strong>Why multiplication?</strong>
+                    <br>For EACH way event A can happen, event B can happen in its usual ways.
+                    <br>Total combinations = ways for A × ways for B
+                    <br><br>
+                    <strong>Generalizes to multiple events:</strong>
+                    <br>P(A AND B AND C) = P(A) × P(B) × P(C)
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Two Coin Flips</strong>
+                    <br>Flip a coin twice. What's probability of getting heads both times?
+                    <br>P(heads on flip 1) = 1/2
+                    <br>P(heads on flip 2) = 1/2 (not affected by first flip)
+                    <br>P(heads AND heads) = 1/2 × 1/2 = 1/4 = 0.25
+                    <br><br>
+                    <strong>Check:</strong> Possible outcomes: HH, HT, TH, TT (4 total)
+                    <br>Favorable (HH): 1
+                    <br>P = 1/4 ✓
+                    <br><br>
+                    <strong>Example 2: Die and Coin</strong>
+                    <br>Roll a die AND flip a coin. What's P(rolling 4 AND heads)?
+                    <br>P(rolling 4) = 1/6
+                    <br>P(heads) = 1/2
+                    <br>P(4 AND heads) = 1/6 × 1/2 = 1/12
+                    <br><br>
+                    <strong>Example 3: Drawing with Replacement</strong>
+                    <br>Draw a card, replace it, draw again. P(both aces)?
+                    <br>P(ace on draw 1) = 4/52
+                    <br>P(ace on draw 2) = 4/52 (deck unchanged!)
+                    <br>P(both aces) = 4/52 × 4/52 = 16/2704 ≈ 0.0059
+                </div>
+
+                <h3>2️⃣ DEPENDENT EVENTS & CONDITIONAL PROBABILITY</h3>
+                <div class="definition">
+                    Two events are dependent if the occurrence of one DOES affect the probability of the other.
+                </div>
+
+                <div class="explanation">
+                    <strong>Conditional Probability:</strong>
+                    <br>P(A|B) = "Probability of A given that B has occurred"
+                    <br><br>
+                    <strong>The Formula:</strong>
+                    <br>P(A|B) = P(A AND B) / P(B)
+                    <br><br>
+                    <strong>Rearranged (for finding A AND B):</strong>
+                    <br>P(A AND B) = P(A|B) × P(B)
+                    <br>or
+                    <br>P(A AND B) = P(B|A) × P(A)
+                    <br><br>
+                    <strong>Why it works:</strong>
+                    <br>When we know B has happened, the sample space shrinks.
+                    <br>We only care about outcomes where B occurred.
+                    <br>A AND B is what we're looking for.
+                    <br>So we divide by P(B) to adjust for the new sample space.
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Drawing Without Replacement</strong>
+                    <br>Draw a card from deck. Don't put it back. Draw another.
+                    <br>P(first ace) = 4/52
+                    <br>P(second ace | first was ace) = 3/51 (only 3 aces left, 51 cards left)
+                    <br>P(both aces) = 4/52 × 3/51 = 12/2652 ≈ 0.0045
+                    <br><br>
+                    <strong>Note:</strong> This is less than with replacement! Makes sense.
+                    <br><br>
+                    <strong>Example 2: Weather Dependency</strong>
+                    <br>P(rain tomorrow | rained today) might be 0.6
+                    <br>P(rain tomorrow | didn't rain today) might be 0.2
+                    <br><br>
+                    <strong>These are DIFFERENT, showing dependency</strong>
+                </div>
+
+                <h3>3️⃣ COMPOUND EVENTS</h3>
+                <div class="definition">
+                    A compound event involves multiple conditions with "AND" or "OR".
+                </div>
+
+                <div class="subsection">
+                    <h4>"AND" Events (Intersection)</h4>
+                    <div class="explanation">
+                        Both events must occur.
+                        <br><br>
+                        <strong>If independent:</strong>
+                        <br>P(A AND B) = P(A) × P(B)
+                        <br><br>
+                        <strong>If dependent:</strong>
+                        <br>P(A AND B) = P(A|B) × P(B)
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>"OR" Events (Union)</h4>
+                    <div class="explanation">
+                        At least one event occurs (could be both).
+                        <br><br>
+                        <strong>The Addition Rule:</strong>
+                        <br>P(A OR B) = P(A) + P(B) - P(A AND B)
+                        <br><br>
+                        <strong>Why subtract P(A AND B)?</strong>
+                        <br>When you add P(A) + P(B), you count the overlap twice!
+                        <br>Subtract once to correct for double-counting.
+                        <br><br>
+                        <strong>Special case - Mutually Exclusive:</strong>
+                        <br>If A and B can't both happen:
+                        <br>P(A OR B) = P(A) + P(B)
+                        <br>(No subtraction needed - no overlap!)
+                    </div>
+
+                    <div class="example">
+                        <strong>Example 1: Rolling a Die</strong>
+                        <br>P(rolling 2 OR rolling even)?
+                        <br>A = rolling 2, P(A) = 1/6
+                        <br>B = rolling even, P(B) = 3/6
+                        <br>A AND B = rolling 2 (which is even), P(A AND B) = 1/6
+                        <br><br>
+                        P(2 OR even) = 1/6 + 3/6 - 1/6 = 3/6 = 1/2
+                        <br><br>
+                        <strong>Example 2: Mutually Exclusive</strong>
+                        <br>P(rolling 2 OR rolling 5)?
+                        <br>These can't both happen on one roll
+                        <br>P(2 OR 5) = 1/6 + 1/6 = 2/6 = 1/3
+                    </div>
+                </div>
+
+                <h3>4️⃣ TREE DIAGRAMS</h3>
+                <div class="explanation">
+                    Tree diagrams visually show all possible outcomes and their probabilities for a sequence of events.
+                    <br><br>
+                    <strong>How to use:</strong>
+                    <br>1. Branch for each possibility at each stage
+                    <br>2. Label each branch with its probability
+                    <br>3. Multiply probabilities along a path to get P(outcome)
+                    <br>4. Add path probabilities if finding P(multiple outcomes)
+                </div>
+
+                <div class="example">
+                    <strong>Example: Coin + Die</strong>
+                    <br><br>
+                    First flip coin:
+                    <br>├─ Heads (prob 1/2)
+                    <br>│  ├─ Roll 1 (prob 1/6) → (H,1)
+                    <br>│  ├─ Roll 2 (prob 1/6) → (H,2)
+                    <br>│  ...
+                    <br>└─ Tails (prob 1/2)
+                    <br>   ├─ Roll 1 (prob 1/6) → (T,1)
+                    <br>   ...
+                    <br><br>
+                    Total outcomes: 2 × 6 = 12
+                    <br>Each outcome probability: 1/2 × 1/6 = 1/12
+                </div>
+
+                <h3>5️⃣ EXPECTED VALUE</h3>
+                <div class="definition">
+                    The expected value is the average outcome if you repeat an experiment many times.
+                </div>
+
+                <div class="explanation">
+                    <strong>The Formula:</strong>
+                    <br>E(X) = Σ (outcome value × probability of outcome)
+                    <br><br>
+                    <strong>What it represents:</strong>
+                    <br>The long-run average result
+                    <br><br>
+                    <strong>Interpretation:</strong>
+                    <br>• E(X) > 0 → You expect to gain on average
+                    <br>• E(X) = 0 → Fair game (break even)
+                    <br>• E(X) < 0 → You expect to lose on average
+                    <br><br>
+                    <strong>In gambling/business:</strong>
+                    <br>If E(X) < 0, you should avoid the game
+                    <br>If E(X) > 0, the game favors you
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Simple Lottery</strong>
+                    <br>Ticket costs $1
+                    <br>Win $10 with probability 0.1
+                    <br>Win $0 with probability 0.9
+                    <br><br>
+                    E(X) = 10(0.1) + 0(0.9) = 1 + 0 = 1
+                    <br><br>
+                    Net (after ticket cost) = 1 - 1 = 0
+                    <br>This is actually a fair game! (Break even on average)
+                    <br><br>
+                    <strong>Example 2: Casino Bet</strong>
+                    <br>Bet $5 on red in roulette
+                    <br>Win $10 (net gain $5) if red, P = 18/38
+                    <br>Lose $5 (net loss -$5) if not red, P = 20/38
+                    <br><br>
+                    E(X) = 5 × (18/38) + (-5) × (20/38)
+                    <br>     = 90/38 - 100/38
+                    <br>     = -10/38
+                    <br>     ≈ -$0.26
+                    <br><br>
+                    <strong>On average, you lose 26 cents per $5 bet!</strong>
+                    <br>This shows why casinos always win in the long run.
+                </div>
+
+                <h3>6️⃣ PREDICTION (Using Probability for Forecasting)</h3>
+                <div class="explanation">
+                    We can use probability to predict how often an event will occur over multiple trials.
+                    <br><br>
+                    <strong>Formula:</strong>
+                    <br>Expected frequency = Probability × Number of trials
+                    <br><br>
+                    <strong>What it means:</strong>
+                    <br>If we know the probability and repeat the experiment n times, we can estimate how many successes to expect.
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Coin Flips</strong>
+                    <br>Flip a coin 100 times
+                    <br>P(heads) = 0.5
+                    <br>Expected heads = 0.5 × 100 = 50
+                    <br>(You might get 47, 53, etc., but 50 is the average expectation)
+                    <br><br>
+                    <strong>Example 2: Quality Control</strong>
+                    <br>A factory knows 5% of items are defective
+                    <br>They produce 1000 items
+                    <br>Expected defective = 0.05 × 1000 = 50 items
+                    <br><br>
+                    <strong>Example 3: Medicine Trial</strong>
+                    <br>A drug has 70% success rate
+                    <br>Use on 200 patients
+                    <br>Expected successes = 0.70 × 200 = 140 patients
+                </div>
+
+                <h3>📊 Probability Quick Reference</h3>
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Formula/Rule</th>
+                        <th>When to Use</th>
+                    </tr>
+                    <tr>
+                        <td>Basic Probability</td>
+                        <td>P(A) = Favorable / Total</td>
+                        <td>Any simple event</td>
+                    </tr>
+                    <tr>
+                        <td>Complement</td>
+                        <td>P(not A) = 1 - P(A)</td>
+                        <td>Finding "at least one"</td>
+                    </tr>
+                    <tr>
+                        <td>Independent AND</td>
+                        <td>P(A AND B) = P(A) × P(B)</td>
+                        <td>Events don't affect each other</td>
+                    </tr>
+                    <tr>
+                        <td>Dependent AND</td>
+                        <td>P(A AND B) = P(A|B) × P(B)</td>
+                        <td>One event affects the other</td>
+                    </tr>
+                    <tr>
+                        <td>OR (Union)</td>
+                        <td>P(A OR B) = P(A) + P(B) - P(A AND B)</td>
+                        <td>At least one event</td>
+                    </tr>
+                    <tr>
+                        <td>Conditional</td>
+                        <td>P(A|B) = P(A AND B) / P(B)</td>
+                        <td>Probability given condition</td>
+                    </tr>
+                    <tr>
+                        <td>Expected Value</td>
+                        <td>E(X) = Σ(x × P(x))</td>
+                        <td>Average outcome</td>
+                    </tr>
+                </table>
+
+                <h3>🎯 Final Summary & Tips</h3>
+                <div class="key-point">
+                    <strong>Always start by asking:</strong>
+                    <br>1. Is this independent or dependent?
+                    <br>2. Do I need AND or OR?
+                    <br>3. What's the actual sample space?
+                </div>
+
+                <div class="tip">
+                    <strong>Common Mistakes to Avoid:</strong>
+                    <br>• Forgetting to subtract P(A AND B) in OR calculation
+                    <br>• Treating dependent events as independent
+                    <br>• Forgetting about replacement affecting probabilities
+                    <br>• Misinterpreting expected value (it's an average, not a guaranteed result)
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                    <h2 style="color: white; border-color: white;">🎓 YOU'RE READY!</h2>
+                    <p style="font-size: 1.1em; text-align: center;">
+                        You now understand the foundations of all major math topics. Remember to practice problems, identify the concept being tested, and apply these principles step-by-step. Good luck on your exam! 🚀
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(num) {
+            document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('sec' + num).classList.add('active');
+            document.querySelectorAll('.nav-btn')[num].classList.add('active');
+        }
+    </script>
+</body>
+</html>>
+
+                <div class="explanation">
+                    <strong>Key characteristics:</strong>
+                    <br>• The denominator can NEVER equal zero (undefined)
+                    <br>• Domain excludes all values where Q(x) = 0
+                    <br>• Behavior is more complex than polynomials
+                    <br>• Can have asymptotes (lines the graph approaches but never touches)
+                    <br><br>
+                    <strong>Why "rational"?</strong> Because it's the ratio (quotient) of two expressions.
+                </div>
+
+                <div class="example">
+                    <strong>Examples of Rational Functions:</strong>
+                    <br>• f(x) = 1/x (most basic)
+                    <br>• g(x) = (x + 1)/(x - 2) (linear over linear)
+                    <br>• h(x) = (x² + 3)/(x² - 4) (quadratic over quadratic)
+                    <br>• p(x) = (x³)/(x - 1) (higher degree)
+                    <br><br>
+                    <strong>Not rational (why?):</strong>
+                    <br>• f(x) = √x / 2 (numerator not polynomial)
+                    <br>• g(x) = 2^x / x (exponential, not polynomial)
+                </div>
+
+                <h3>🔴 ASYMPTOTES - The Key to Understanding Rational Functions</h3>
+
+                <div class="subsection">
+                    <h4>What are Asymptotes?</h4>
+                    <div class="explanation">
+                        An asymptote is a line that a graph approaches as x or y gets very large, but the graph never actually reaches (or rarely touches) the line. There are three types.
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>1️⃣ VERTICAL ASYMPTOTES</h4>
+                    <div class="definition">
+                        Vertical lines x = a where the denominator equals zero (and the numerator doesn't).
+                    </div>
+
+                    <div class="explanation">
+                        <strong>What happens physically:</strong>
+                        <br>As x approaches the asymptote from the left, the function goes to either +∞ or -∞.
+                        <br>As x approaches from the right, it goes the opposite direction.
+                        <br><br>
+                        <strong>Why?</strong> As the denominator gets closer to 0, the fraction becomes very large (positive or negative).
+                        <br><br>
+                        <strong>Important:</strong> The function NEVER crosses a vertical asymptote (except in rare cases with common factors).
+                        <br><br>
+                        <strong>How to find:</strong>
+                        <br>1. Set denominator = 0
+                        <br>2. Solve for x
+                        <br>3. Check that numerator ≠ 0 at those x-values
+                        <br>4. Those x-values are vertical asymptotes
+                    </div>
+
+                    <div class="example">
+                        <strong>Example 1:</strong> f(x) = 1/(x - 3)
+                        <br>• Denominator: x - 3 = 0 → x = 3
+                        <br>• Numerator at x = 3: 1 ≠ 0
+                        <br>• Vertical asymptote: <span class="highlight">x = 3</span>
+                        <br>• As x → 3⁻, f(x) → -∞
+                        <br>• As x → 3⁺, f(x) → +∞
+                        <br><br>
+                        <strong>Example 2:</strong> f(x) = (x + 2)/(x² - 4)
+                        <br>• Factor: f(x) = (x + 2)/[(x - 2)(x + 2)]
+                        <br>• Denominator = 0 at x = 2 and x = -2
+                        <br>• At x = -2: numerator also = 0 (cancel!)
+                        <br>• Vertical asymptotes: <span class="highlight">x = 2 only</span> (not x = -2)
+                        <br>• At x = -2, there's a "hole" (removable discontinuity), not an asymptote
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>2️⃣ HORIZONTAL ASYMPTOTES</h4>
+                    <div class="definition">
+                        Horizontal lines y = L that the function approaches as x → +∞ or x → -∞.
+                    </div>
+
+                    <div class="explanation">
+                        <strong>The Rule (based on degree comparison):</strong>
+                        <br><br>
+                        <strong>Case 1: Degree of numerator < Degree of denominator</strong>
+                        <br>Horizontal asymptote: <span class="highlight">y = 0</span>
+                        <br>Example: f(x) = (x + 1)/(x² - 4)
+                        <br>As x → ±∞, the x² in denominator dominates, making fraction → 0
+                        <br><br>
+                        <strong>Case 2: Degree of numerator = Degree of denominator</strong>
+                        <br>Horizontal asymptote: <span class="highlight">y = (leading coefficient of numerator)/(leading coefficient of denominator)</span>
+                        <br>Example: f(x) = (3x² + 1)/(2x² - 4)
+                        <br>As x → ±∞, lower terms become insignificant
+                        <br>The function approaches 3x²/2x² = 3/2
+                        <br><br>
+                        <strong>Case 3: Degree of numerator > Degree of denominator</strong>
+                        <br>No horizontal asymptote
+                        <br>Instead, check for oblique asymptote (next section)
+                        <br>Example: f(x) = (x³ + 1)/(x - 2)
+                        <br>As x → ±∞, function grows without bound (like polynomial)
+                    </div>
+
+                    <div class="example">
+                        <strong>Example 1:</strong> f(x) = (5)/(x - 2)
+                        <br>• Numerator degree: 0, Denominator degree: 1
+                        <br>• 0 < 1, so horizontal asymptote: <span class="highlight">y = 0</span>
+                        <br><br>
+                        <strong>Example 2:</strong> f(x) = (2x² + 3x + 1)/(x² - 5x + 6)
+                        <br>• Numerator degree: 2, Denominator degree: 2
+                        <br>• Degrees equal, so horizontal asymptote: y = 2/1 = <span class="highlight">y = 2</span>
+                        <br><br>
+                        <strong>Example 3:</strong> f(x) = (x³ - 1)/(x + 3)
+                        <br>• Numerator degree: 3, Denominator degree: 1
+                        <br>• 3 > 1, so no horizontal asymptote
+                        <br>• Check for oblique asymptote...
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h4>3️⃣ OBLIQUE (SLANT) ASYMPTOTES</h4>
+                    <div class="definition">
+                        Diagonal lines that occur when degree of numerator = degree of denominator + 1.
+                    </div>
+
+                    <div class="explanation">
+                        <strong>Why oblique asymptotes?</strong>
+                        <br>When the numerator has exactly one more degree than the denominator, as x → ±∞, the function behaves like a line (the result of polynomial division).
+                        <br><br>
+                        <strong>How to find:</strong>
+                        <br>1. Use polynomial long division
+                        <br>2. The quotient (ignoring the remainder) is the asymptote
+                        <br>3. The remainder becomes negligible as x → ±∞
+                        <br><br>
+                        <strong>Formula connection:</strong>
+                        <br>f(x) = (quotient) + (remainder/divisor)
+                        <br>As x → ±∞, remainder/divisor → 0
+                        <br>So f(x) → quotient (the oblique asymptote)
+                    </div>
+
+                    <div class="example">
+                        <strong>Complete Example:</strong> f(x) = (x² + 2x + 1)/(x - 1)
+                        <br><br>
+                        <strong>Step 1: Check degrees</strong>
+                        <br>• Numerator degree: 2
+                        <br>• Denominator degree: 1
+                        <br>• 2 = 1 + 1 ✓ Oblique asymptote exists
+                        <br><br>
+                        <strong>Step 2: Polynomial long division</strong>
+                        <br>Divide x² + 2x + 1 by x - 1:
+                        <br>           x + 3
+                        <br>         ________
+                        <br>x - 1 | x² + 2x + 1
+                        <br>          x² - x
+                        <br>          ________
+                        <br>              3x + 1
+                        <br>              3x - 3
+                        <br>              ______
+                        <br>                  4
+                        <br><br>
+                        <strong>Step 3: Result</strong>
+                        <br>f(x) = (x + 3) + 4/(x - 1)
+                        <br><br>
+                        <strong>Oblique asymptote: y = x + 3</strong>
+                    </div>
+                </div>
+
+                <h3>📈 How to Sketch a Rational Function - Complete Strategy</h3>
+                <ol class="steps">
+                    <li><strong>Find VERTICAL ASYMPTOTES</strong> - Set denominator = 0</li>
+                    <li><strong>Find HORIZONTAL or OBLIQUE ASYMPTOTES</strong> - Compare degrees</li>
+                    <li><strong>Find X-INTERCEPTS</strong> - Set numerator = 0</li>
+                    <li><strong>Find Y-INTERCEPT</strong> - Evaluate at x = 0</li>
+                    <li><strong>Test SIGNS in each interval</strong> - Pick test point between key x-values</li>
+                    <li><strong>Sketch the CURVE</strong> - Connect all information, approach asymptotes</li>
+                </ol>
+
+                <div class="example">
+                    <strong>Complete Graphing Example: f(x) = (x - 2)/(x + 1)</strong>
+                    <br><br>
+                    <strong>1. Vertical Asymptotes:</strong>
+                    <br>x + 1 = 0 → x = -1
+                    <br><br>
+                    <strong>2. Horizontal Asymptotes:</strong>
+                    <br>Numerator degree = 1, Denominator degree = 1
+                    <br>y = 1/1 = 1
+                    <br><br>
+                    <strong>3. X-intercepts:</strong>
+                    <br>x - 2 = 0 → x = 2
+                    <br><br>
+                    <strong>4. Y-intercept:</strong>
+                    <br>f(0) = (0 - 2)/(0 + 1) = -2/1 = -2
+                    <br><br>
+                    <strong>5. Sign Analysis:</strong>
+                    <br>Critical points: x = -1 (asymptote), x = 2 (zero)
+                    <br>• x < -1: Pick x = -2: (-2-2)/(-2+1) = -4/-1 = 4 (positive)
+                    <br>• -1 < x < 2: Pick x = 0: (0-2)/(0+1) = -2 (negative)
+                    <br>• x > 2: Pick x = 3: (3-2)/(3+1) = 1/4 (positive)
+                    <br><br>
+                    <strong>6. Sketch:</strong>
+                    <br>• Upper left (x < -1): positive, approaching asymptote y = 1 from above
+                    <br>• Lower middle (-1 < x < 2): negative, passes through (0,-2) and (2,0)
+                    <br>• Upper right (x > 2): positive, approaching asymptote y = 1 from above
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: COUNTING PRINCIPLES -->
+        <div id="sec2" class="content">
+            <div class="section">
+                <h2>🎯 COUNTING PRINCIPLES - DETAILED EXPLANATION</h2>
+
+                <h3>🏗️ Why Counting Matters</h3>
+                <div class="explanation">
+                    Counting principles form the foundation for probability, statistics, and combinatorics. They help us systematically count complex scenarios without having to list everything.
+                </div>
+
+                <h3>1️⃣ Fundamental Counting Principle (Multiplication Principle)</h3>
+                <div class="definition">
+                    If one event can occur in m ways, and after that event, another event can occur in n ways, then both events together can occur in m × n ways.
+                </div>
+
+                <div class="explanation">
+                    <strong>The Logic:</strong>
+                    <br>For EACH of the m ways to do the first event, there are n ways to do the second event.
+                    <br>Total = m groups of n = m × n
+                    <br><br>
+                    <strong>Generalizes to Multiple Events:</strong>
+                    <br>If you have k events with m₁, m₂, m₃, ..., mₖ ways respectively:
+                    <br>Total = m₁ × m₂ × m₃ × ... × mₖ
+                    <br><br>
+                    <strong>Real-world examples:</strong>
+                    <br>• Outfits: shirts × pants = total outfits
+                    <br>• Meals: appetizers × main courses × desserts = total meal combinations
+                    <br>• Passwords: possibilities per position = total passwords
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Simple</strong>
+                    <br>You have 5 shirts and 3 pairs of pants. How many different outfits?
+                    <br>Answer: 5 × 3 = 15 outfits
+                    <br><br>
+                    <strong>Example 2: Multiple Choices</strong>
+                    <br>Ice cream: 4 flavors, 2 cone types, 3 toppings. How many combos?
+                    <br>Answer: 4 × 2 × 3 = 24 combinations
+                    <br><br>
+                    <strong>Example 3: More Complex</strong>
+                    <br>License plate: 2 letters (26 choices each), then 3 numbers (10 choices each)
+                    <br>Answer: 26 × 26 × 10 × 10 × 10 = 676,000 plates
+                </div>
+
+                <h3>2️⃣ PERMUTATIONS - Order MATTERS</h3>
+                <div class="definition">
+                    A permutation is an arrangement where ORDER is important. Different arrangements of the same items count as different permutations.
+                </div>
+
+                <div class="explanation">
+                    <strong>When order matters:</strong>
+                    <br>• Arranging books on a shelf (A,B,C is different from C,B,A)
+                    <br>• First, second, third place in a race
+                    <br>• Codes, passwords, PINs
+                    <br>• Seating arrangements
+                    <br><br>
+                    <strong>The Formula:</strong>
+                    <br>P(n,r) = n! / (n-r)!
+                    <br><br>
+                    <strong>What it means:</strong>
+                    <br>• n = total number of items
+                    <br>• r = how many you're selecting/arranging
+                    <br>• You have n choices for 1st position, (n-1) for 2nd, (n-2) for 3rd, etc.
+                    <br>• Stop after r positions
+                    <br><br>
+                    <strong>Why the formula works:</strong>
+                    <br>P(n,r) = n × (n-1) × (n-2) × ... × (n-r+1)
+                    <br>= n! / (n-r)!
+                    <br><br>
+                    <strong>Special Case: All Items</strong>
+                    <br>P(n,n) = n! (arrangements of all n items)
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Simple Permutation</strong>
+                    <br>Arrange 3 books from a shelf of 5 books. How many ways?
+                    <br>P(5,3) = 5! / (5-3)! = 5! / 2! = (5 × 4 × 3 × 2 × 1) / (2 × 1) = 120 / 2 = 60
+                    <br><br>
+                    <strong>Or think of it:</strong>
+                    <br>• 1st position: 5 choices
+                    <br>• 2nd position: 4 choices (one book already used)
+                    <br>• 3rd position: 3 choices
+                    <br>• Total: 5 × 4 × 3 = 60
+                    <br><br>
+                    <strong>Example 2: Race Placements</strong>
+                    <br>8 runners race. How many ways can 1st, 2nd, 3rd be determined?
+                    <br>P(8,3) = 8! / (8-3)! = 8! / 5! = 8 × 7 × 6 = 336
+                    <br><br>
+                    <strong>Example 3: All Items</strong>
+                    <br>How many ways can 4 people sit in 4 chairs?
+                    <br>P(4,4) = 4! = 24 ways
+                </div>
+
+                <h3>3️⃣ COMBINATIONS - Order DOESN'T Matter</h3>
+                <div class="definition">
+                    A combination is a selection where ORDER is NOT important. Different arrangements of the same items count as the SAME combination.
+                </div>
+
+                <div class="explanation">
+                    <strong>When order doesn't matter:</strong>
+                    <br>• Selecting committee members (who cares what order they're chosen)
+                    <br>• Choosing toppings for pizza
+                    <br>• Lottery numbers
+                    <br>• Selecting a hand of cards
+                    <br><br>
+                    <strong>The Formula:</strong>
+                    <br>C(n,r) = n! / (r! × (n-r)!)
+                    <br><br>
+                    <strong>Relationship to Permutations:</strong>
+                    <br>C(n,r) = P(n,r) / r!
+                    <br><br>
+                    <strong>Why?</strong>
+                    <br>Permutations count every arrangement separately.
+                    <br>Combinations group arrangements of the same items together.
+                    <br>Each combination of r items can be arranged r! ways.
+                    <br>So divide permutations by r! to account for identical combinations.
+                    <br><br>
+                    <strong>Example of the difference:</strong>
+                    <br>Selecting {A, B} from {A, B, C}:
+                    <br>As a permutation: AB and BA are different (2 ways)
+                    <br>As a combination: {A,B} is the same regardless of order (1 way)
+                    <br>So C(3,2) = P(3,2) / 2! = 6 / 2 = 3
+                </div>
+
+                <div class="example">
+                    <strong>Example 1: Committee Selection</strong>
+                    <br>Choose 3 people from 7 to form a committee. How many ways?
+                    <br>C(7,3) = 7! / (3! × 4!) = (7 × 6 × 5 × 4!) / (3! × 4!) = (7 × 6 × 5) / (3 × 2 × 1) = 210 / 6 = 35
+                    <br><br>
+                    <strong>Example 2: Pizza Toppings</strong>
+                    <br>Choose 4 toppings from 10. How many ways?
+                    <br>C(10,4) = 10! / (4! × 6!) = (10 × 9 × 8 × 7) / (4 × 3 × 2 × 1) = 5,040 / 24 = 210
+                    <br><br>
+                    <strong>Example 3: Lottery Numbers</strong>
+                    <br>Choose 6 numbers from 49 (no order). How many possible tickets?
+                    <br>C(49,6) = 49! / (6! × 43!) = 10,068,347 (very large!)
+                </div>
+
+                <h3>🔀 PERMUTATION vs COMBINATION - The Decision Tree</h3>
+                <div class="key-point">
+                    <strong>Ask yourself: Does ORDER matter in the problem?</strong>
+                    <br><br>
+                    <strong>YES → Use PERMUTATION P(n,r) = n! / (n-r)!</strong>
+                    <br>Examples: rankings, arrangements, sequences, passwords, codes
+                    <br><br>
+                    <strong>NO → Use COMBINATION C(n,r) = n! / (r!(n-r)!)</strong>
+                    <br>Examples: selections, groups, teams, committees
+                </div>
+
+                <div class="comparison">
+                    <div class="comparison-box">
+                        <h4>PERMUTATION (ORDER MATTERS)</h4>
+                        <strong>Formula:</strong> P(n,r) = n!/(n-r)!
+                        <br><strong>Use when:</strong> Arranging, ranking
+                        <br><strong>Examples:</strong>
+                        <br>• Passwords: 1234 ≠ 4321
+                        <br>• Race: 1st, 2nd, 3rd places
+                        <br>• Seating: Who sits where
+                    </div>
+                    <div class="comparison-box">
+                        <h4>COMBINATION (ORDER DOESN'T MATTER)</h4>
+                        <strong>Formula:</strong> C(n,r) = n!/(r!(n-r)!)
+                        <br><strong>Use when:</strong> Selecting, grouping
+                        <br><strong>Examples:</strong>
+                        <br>• Pizza toppings: Cheese + pepperoni = pepperoni + cheese
+                        <br>• Committee: Members don't have roles
+                        <br>• Cards: Which 5 cards, not in what order
+                    </div>
+                </div>
+
+                <h3>4️⃣ FACTORIAL - The Building Block</h3>
+                <div class="definition">
+                    n! (n factorial) = n × (n-1) × (n-2) × ... × 2 × 1
+                </div>
+
+                <div class="explanation">
+                    <strong>Why factorials?</strong>
+                    <br>Factorials count the number of ways to arrange n items.
+                    <br>This is exactly what we need for permutations!
+                    <br><br>
+                    <strong>Computing factorials:</strong>
+                    <br>0! = 1 (by definition - empty arrangement)
+                    <br>1! = 1
+                    <br>2! = 2 × 1 = 2
+                    <br>3! = 3 × 2 × 1 = 6
+                    <br>4! = 4 × 3 × 2 × 1 = 24
+                    <br>5! = 5 × 4 × 3 × 2 × 1 = 120
+                    <br>10! = 3,628,800
+                    <br><br>
+                    <strong>Grows VERY fast!</strong> This is why permutations explode quickly.
+                    <br><br>
+                    <strong>Simplifying:</strong>
+                    <br>8! / 6! = (8 × 7 × 6!) / 6! = 8 × 7 = 56
+                    <br>You don't need to calculate full factorials - cancel common terms!
+                </div>
+
+                <div class="example">
+                    <strong>Quick Calculations:</strong>
+                    <br>• 5! = 120
+                    <br>• 6! / 3! = (6 × 5 × 4 × 3!) / 3! = 6 × 5 × 4 = 120
+                    <br>• 10! / 7! = 10 × 9 × 8 = 720
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PASCAL AND BINOMIAL -->
+        <div id="sec3" class="content">
+            <div class="section">
+                <h2>🔺 PASCAL'S TRIANGLE & BINOMIAL THEOREM</h2>
+
+                <h3>1️⃣ Pascal's Triangle - Complete Guide</h3>
+                <div class="definition">
+                    Pascal's Triangle is a triangular array of numbers where each entry is the sum of the two entries above it. It has many amazing properties!
+                </div>
+
+                <div class="explanation">
+                    <strong>Construction Rule:</strong>
+                    <br>1. Start with 1
+                    <br>2. Each row begins and ends with 1
+                    <br>3. Each interior number = sum of two numbers above it
+                    <br><br>
+                    <strong>Amazing Properties:</strong>
+                    <br>• Row n contains binomial coefficients C(n,k)
+                    <br>• Row sum = 2ⁿ (each row sums to power of 2)
+                    <br>• Diagonal sums give Fibonacci numbers
+                    <br>• Symmetrical (reads same left to right, right to left)
+                </div>
+
+                <pre>
+                          1                    Row 0
+                        1   1                  Row 1
+                      1   2   1                Row 2
+                    1   3   3   1              Row 3
+                  1   4   6   4   1            Row 4
+                1   5  10  10   5   1          Row 5
+              1   6  15  20  15   6   1        Row 6
+                </pre>
+
+                <div class="example">
+                    <strong>Row 4 Analysis:</strong>
+                    <br>Numbers: 1, 4, 6, 4, 1
+                    <br><br>
+                    <strong>These are binomial coefficients:</strong>
+                    <br>• C(4,0) = 1
+                    <br>• C(4,1) = 4
+                    <br>• C(4,2) = 6
+                    <br>• C(4,3) = 4
+                    <br>• C(4,4) = 1
+                    <br><br>
+                    <strong>Row sum:</strong> 1 + 4 + 6 + 4 + 1 = 16 = 2⁴ ✓
+                </div>
+
+                <h3>2️⃣ Binomial Theorem - Expanding (a + b)ⁿ</h3>
+                <div class="definition">
+                    The Binomial Theorem provides a formula to expand expressions of the form (a + b)ⁿ without multiplying everything out manually.
+                </div>
+
+                <div class="explanation">
+                    <strong>The Formula:</strong>
+                    <br>(a + b)ⁿ = Σ C(n,k) × aⁿ⁻ᵏ × bᵏ  (k from 0 to n)
+                    <br><br>
+                    <strong>In Plain English:</strong>
+                    <br>To expand (a + b)ⁿ:
+                    <br>1. Get coefficients from row n of Pascal's Triangle
+                    <br>2. For each coefficient C(n,k):
+                    <br>   • Multiply by aⁿ⁻ᵏ (a's exponent decreases)
+                    <br>   • Multiply by bᵏ (b's exponent increases)
+                    <br>3. Add all terms together
+                    <br><br>
+                    <strong>Why it works:</strong>
+                    <br>When you expand (a+b)ⁿ by hand, you're picking either a or b from each of n factors.
+                    <br>C(n,k) counts exactly how many ways to pick b exactly k times (and a the rest).
+                    <br>Each such selection gives aⁿ⁻ᵏ × bᵏ.
+                </div>
+
+                <div class="example">
+                    <strong>Example: Expand (x + 2)³</strong>
+                    <br><br>
+                    <strong>Method 1: Using Pascal's Triangle</strong>
+                    <br>Row 3 coefficients: 1, 3, 3, 1
+                    <br><br>
+                    (x + 2)³ = 1(x)³(2)⁰ + 3(x)²(2)¹ + 3(x)¹(2)² + 1(x)⁰(2)³
+                    <br>         = 1·x³·1 + 3·x²·2 + 3·x·4 + 1·1·8
+                    <br>         = x³ + 6x² + 12x + 8
+                    <br><br>
+                    <strong>Method 2: Using the Formula</strong>
+                    <br>(x + 2)³ = Σ C(3,k) × x³⁻ᵏ × 2ᵏ
+                    <br><br>
+                    k=0: C(3,0) × x³ × 2⁰ = 1 × x³ × 1 = x
